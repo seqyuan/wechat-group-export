@@ -84,13 +84,38 @@ python3 scripts/export.py --list                     # 看看有哪些群
 | 调试限制 | `csrutil status` 显示 `Debugging Restrictions: disabled` |
 | 依赖 | `python3 -m pip install zstandard` |
 
-放开调试限制（一次，需重启）：
+放开调试限制（只需一次，需重启）：
+
+1. 关机
+2. 按下电源键后立刻按住 `⌘+R`，直到出现苹果标志再松手
+3. 进入「macOS 恢复」后，点菜单栏【实用工具】→【终端】
+4. 执行：
+
+   ```bash
+   csrutil enable --without debug
+   ```
+
+5. 看到 `Successfully enabled System Integrity Protection` 后，执行：
+
+   ```bash
+   reboot
+   ```
+
+重启后在普通终端验证：
+
+```bash
+csrutil status
+```
+
+需要出现这一行：
 
 ```
-重启按住 ⌘+R → 实用工具 → 终端 → csrutil enable --without debug → reboot
+Debugging Restrictions: disabled
 ```
 
-恢复默认：`csrutil enable` 再重启。
+只放开调试限制，文件系统、Kext 签名、NVRAM 保护不动。
+
+恢复默认：同样步骤进恢复模式，命令换成 `csrutil enable`，再重启。
 
 ## 隐私
 

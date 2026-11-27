@@ -82,9 +82,19 @@ python3 scripts/export.py "2506426604@chatroom"
 | 系统 | macOS |
 | 芯片 | Intel x86_64（Apple Silicon 未适配） |
 | lldb | `xcode-select --install` |
-| 调试限制 | `csrutil status` 显示 `Debugging Restrictions: disabled` |
+| 调试限制 | `csrutil status` 显示 `Debugging Restrictions: disabled`（放开方法见下） |
 | Python | 3.9+ |
 | 依赖 | `zstandard`（解压长消息）。`pip install zstandard` |
+
+放开调试限制（只需一次，需重启）：
+
+1. 关机
+2. 按电源键后立刻按住 `⌘+R`，直到出现苹果标志再松手
+3. 进入「macOS 恢复」后，菜单栏【实用工具】→【终端】
+4. 执行 `csrutil enable --without debug`，看到 `Successfully enabled` 后执行 `reboot`
+5. 重启后 `csrutil status` 确认出现 `Debugging Restrictions: disabled`
+
+恢复默认：同样步骤进恢复模式，命令换成 `csrutil enable`，再重启。
 
 ## 隐私
 
